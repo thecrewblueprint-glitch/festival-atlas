@@ -126,7 +126,10 @@ function validateCollaborationEntry(relPath) {
   check(/^Created: \d{4}-\d{2}-\d{2}$/m.test(text), `${relPath} missing Created date metadata`);
   check(/^Review after: \d{4}-\d{2}-\d{2}$/m.test(text), `${relPath} missing Review after date metadata`);
   check(/^Assistant: /m.test(text), `${relPath} missing Assistant metadata`);
-  check(/^Branch: research-version$/m.test(text), `${relPath} missing research-version branch metadata`);
+  // Historical logs use `Branch: research-version`; PR-first logs (AGENTS.md section 6) use
+  // `Work branch:` plus `Target branch: research-version`. Both target the accepted branch.
+  check(/^Branch: research-version$/m.test(text) || (/^Work branch: \S/m.test(text) && /^Target branch: research-version$/m.test(text)),
+    `${relPath} missing research-version branch metadata`);
   // Accept "Commit:", "Commits:" or "Commit range:" — connector-only sessions
   // can't know a hash before committing, so any traceable form is valid.
   check(/^Commit(s|\srange)?:\s/m.test(text), `${relPath} missing Commit metadata`);
@@ -363,6 +366,47 @@ assetScripts.forEach(name => {
   check(versions.size <= 1,
     `Inconsistent cache version for assets/${name}: [${[...versions].join(', ')}] — bump the same ?v= on every page that loads it`);
 });
+
+// Stylesheets follow the same uniform cache-version rule as scripts.
+const assetStyles = fs.existsSync(assetsPath)
+  ? fs.readdirSync(assetsPath).filter(f => f.endsWith('.css'))
+  : [];
+const assetVersions = {};
+[...assetScripts, ...assetStyles].forEach(name => {
+  const versions = new Set();
+  const re = new RegExp('assets/' + name.replace(/[.]/g, '\\.') + '\\?v=([A-Za-z0-9-]+)', 'g');
+  htmlBodies.forEach(h => { let m; while ((m = re.exec(h.content))) versions.add(m[1]); });
+  assetVersions[name] = versions;
+});
+assetStyles.forEach(name => {
+  check(assetVersions[name].size <= 1,
+    `Inconsistent cache version for assets/${name}: [${[...assetVersions[name]].join(', ')}] — bump the same ?v= on every page that loads it`);
+});
+
+// --- Offline shell: service-worker precache must match what pages request ----
+// Cache keys include the ?v= query, so a stale precache tag silently misses offline.
+if (exists('sw.js')) {
+  const sw = read('sw.js');
+  const listMatch = sw.match(/var PRECACHE = \[([\s\S]*?)\];/);
+  check(Boolean(listMatch), 'sw.js PRECACHE list not found');
+  const precache = listMatch ? [...listMatch[1].matchAll(/'([^']+)'/g)].map(m => m[1]) : [];
+  precache.forEach(url => {
+    const [rel, query] = url.replace(/^\//, '').split('?');
+    check(rel === '' || exists(rel), `sw.js precaches missing file: ${url}`);
+    const tag = query && query.startsWith('v=') ? query.slice(2) : null;
+    const name = rel.startsWith('assets/') ? rel.slice('assets/'.length) : null;
+    if (tag && name && assetVersions[name]) {
+      check(assetVersions[name].has(tag),
+        `sw.js precaches stale ${url}; pages request ?v=${[...assetVersions[name]].join(', ')}`);
+    }
+  });
+  const home = exists('index.html') ? read('index.html') : '';
+  [...home.matchAll(/(?:href|src)="(?:\.\/)?(assets\/[^"?]+\.(?:css|js))\?v=([A-Za-z0-9-]+)"/g)].forEach(m => {
+    check(precache.includes('/' + m[1] + '?v=' + m[2]),
+      `sw.js does not precache offline home-shell asset /${m[1]}?v=${m[2]}`);
+  });
+  check(home.includes('rel="manifest"'), 'index.html (manifest start_url) does not link manifest.json');
+}
 
 if (warn.length) {
   console.warn('\nWarnings:');
