@@ -75,11 +75,21 @@ self.addEventListener('fetch', function(evt) {
         })
         .catch(function() {
           return caches.match(req).then(function(cached) {
-            return cached || caches.match('/index.html').then(function(idx) {
-              return idx || new Response(OFFLINE_HTML, {
+            if (cached) return cached;
+            var offline = function() {
+              return new Response(OFFLINE_HTML, {
                 headers: { 'Content-Type': 'text/html; charset=utf-8' }
               });
-            });
+            };
+            // Only the home route may fall back to the cached shell. Serving
+            // index.html for another uncached page would show the wrong page
+            // under that URL, so those navigations get the offline notice.
+            if (url.pathname === '/' || url.pathname === '/index.html') {
+              return caches.match('/index.html').then(function(idx) {
+                return idx || offline();
+              });
+            }
+            return offline();
           });
         })
     );
