@@ -118,6 +118,7 @@ self.addEventListener('fetch', function(evt) {
         return atlasStore(req, res);
       }).catch(function() {
         return Response.error();
+      });
     })
   );
 });
