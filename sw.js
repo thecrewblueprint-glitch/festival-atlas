@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever the precached list below changes.
-var CACHE_VERSION = 'atlas-shell-v4';
+var CACHE_VERSION = 'atlas-shell-v5';
 
 // Versioned entries must match the ?v= tags the pages request; cache keys
 // include the query string. validate:static-app enforces this.
@@ -43,7 +43,7 @@ self.addEventListener('activate', function(evt) {
         return Promise.all(
           keys
             .filter(function(k) {
-              return k !== CACHE_VERSION;
+              return /^atlas-shell-v[0-9]+$/.test(k) && k !== CACHE_VERSION;
             })
             .map(function(k) {
               return caches.delete(k);
@@ -56,6 +56,23 @@ self.addEventListener('activate', function(evt) {
   );
 });
 
+// Only read the current Atlas cache; other apps and old versions are not fallbacks.
+function atlasMatch(req) {
+  return caches.open(CACHE_VERSION).then(function(cache) {
+    return cache.match(req);
+  }).catch(function() { return undefined; });
+}
+
+// Never replace a working offline page with an HTTP error. Wait for the
+// cache attempt, but do not turn a successful network fetch into an error.
+function atlasStore(req, res) {
+  if (!res || res.status !== 200) return Promise.resolve(res);
+  var copy = res.clone();
+  return caches.open(CACHE_VERSION).then(function(cache) {
+    return cache.put(req, copy);
+  }).catch(function() {}).then(function() { return res; });
+}
+
 self.addEventListener('fetch', function(evt) {
   var req = evt.request;
   if (req.method !== 'GET') return;
@@ -67,25 +84,22 @@ self.addEventListener('fetch', function(evt) {
     evt.respondWith(
       fetch(req)
         .then(function(res) {
-          var copy = res.clone();
-          caches.open(CACHE_VERSION).then(function(cache) {
-            cache.put(req, copy);
-          });
-          return res;
+          return atlasStore(req, res);
         })
         .catch(function() {
-          return caches.match(req).then(function(cached) {
+          return atlasMatch(req).then(function(cached) {
             if (cached) return cached;
             var offline = function() {
               return new Response(OFFLINE_HTML, {
-                headers: { 'Content-Type': 'text/html; charset=utf-8' }
+                status: 503,
+                headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
               });
             };
             // Only the home route may fall back to the cached shell. Serving
             // index.html for another uncached page would show the wrong page
             // under that URL, so those navigations get the offline notice.
             if (url.pathname === '/' || url.pathname === '/index.html') {
-              return caches.match('/index.html').then(function(idx) {
+              return atlasMatch('/index.html').then(function(idx) {
                 return idx || offline();
               });
             }
@@ -97,19 +111,13 @@ self.addEventListener('fetch', function(evt) {
   }
 
   evt.respondWith(
-    caches.match(req).then(function(cached) {
+    atlasMatch(req).then(function(cached) {
       if (cached) return cached;
 
       return fetch(req).then(function(res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(CACHE_VERSION).then(function(cache) {
-            cache.put(req, copy);
-          });
-        }
-        return res;
+        return atlasStore(req, res);
       }).catch(function() {
-        return cached;
+        return Response.error();
       });
     })
   );
