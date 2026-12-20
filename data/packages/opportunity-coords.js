@@ -260,5 +260,7 @@ window.RESOURCE_OPP_COORDS={
   'rooster-walk-2027':[36.686,-79.873],
   'rise-and-vibes-2027':[36.911,-107.928],
   'beyond-wonderland-midwest-2027':[41.475,-88.057],
+  'when-we-were-young-2027':[36.1584,-115.149],
+  'healing-appalachia-2027':[38.478,-82.638],
   'desert-hearts-2026':[35.18,-111.65]
 };
