@@ -18,3 +18,7 @@ Read `AGENTS.md` in full before changing anything. It is the canonical local ope
 - Write authority for any other repository remains separate.
 
 For exact product/public-safety/validation rules and interruption recovery, follow `AGENTS.md` and current canonical matrix governance in `50yearroadmap`.
+
+---
+
+_Freshness 2026-12-22: read; stale current-state claims corrected; dated history left as written._

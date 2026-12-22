@@ -134,3 +134,7 @@ Every repository-attached session follows the top-level lightweight operating/co
 Production Atlas remains its own authoritative repository for its accepted site/data state. `50yearroadmap` provides matrix governance/current-state tracking and may read this repository under the established ecosystem relationship; that does not grant cross-repository mutation authority.
 
 For matrix change-control, write-access, and interruption rules, follow the current canonical governance in `50yearroadmap`. Repository-specific safety and validation rules in this file remain stricter where applicable.
+
+---
+
+_Freshness 2026-12-22: read; stale current-state claims corrected; dated history left as written._

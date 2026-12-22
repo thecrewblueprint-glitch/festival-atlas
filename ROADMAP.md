@@ -1,5 +1,7 @@
 # Production Atlas — Public Roadmap
 
+> **2026-12-22:** this roadmap was last revised 2026-09-09. Record counts and next steps below are dated; run `npm run validate:all` for current counts.
+
 **Status as of September 9, 2026 · research-version branch**
 
 Production Atlas is a public-safe job knowledge base and scouting dashboard for live-event production workers. It maps festivals, public dates, approximate production windows, producers/promoters, public employer routes, source references, IATSE/local research guidance, planning views, department fit, current public vacancies where source-backed, and practical application-routing support.
@@ -261,3 +263,7 @@ Do not expand into backend, login, payment, public personal-contact databases, o
 ---
 
 *This roadmap is updated as milestones are completed. It lives at `ROADMAP.md` in the project root. Development branch: `research-version`. Stable baseline: `main`, but do not touch `main` unless Aaron explicitly says so.*
+
+---
+
+_Freshness 2026-12-22: relative links checked only; content not re-verified on this date._

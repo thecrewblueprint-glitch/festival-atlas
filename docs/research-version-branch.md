@@ -1,5 +1,7 @@
 # Research Version Branch
 
+> **Superseded as of 2026-12-22.** `research-version` is now the accepted and deployed branch, `main` is frozen scaffolding and `production-ready-app` is not the active target. Follow `AGENTS.md`. The text below is history.
+
 Branch: `research-version`
 
 ## Purpose
@@ -56,3 +58,7 @@ npm run validate:data
 - `main`: public working baseline and GitHub Pages app.
 - `research-version`: research expansion and market intelligence.
 - `production-ready-app`: future market-ready app development.
+
+---
+
+_Freshness 2026-12-22: read; stale current-state claims corrected; dated history left as written._

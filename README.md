@@ -34,7 +34,9 @@ Live preview source branch: research-version
 
 ## Current state snapshot
 
-Current repo-visible state as of 2026-09-09:
+Checked 2026-12-22 (`npm run validate:all` passes at `248ee12`): 263 final opportunity records and 0 current job-opening records. The other figures below are the 2026-09-09 snapshot and were not recounted.
+
+Repo-visible state as of 2026-09-09:
 
 ```text
 Public app type: static GitHub Pages job knowledge base / work research app
@@ -563,3 +565,7 @@ The pre-vacancy normalization head passed the full Production Atlas validation s
 ## Next action
 
 Run the current full validation/deployment gate, then populate `current-job-openings.js` only from fresh public postings. Start with employers already in `us-employers.js`, classify actual vacancy experience only from explicit source evidence, and preserve `unknown` whenever the posting does not support a safe entry/experienced determination.
+
+---
+
+_Freshness 2026-12-22: read; stale current-state claims corrected; dated history left as written._
