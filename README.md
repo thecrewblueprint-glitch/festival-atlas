@@ -34,13 +34,13 @@ Live preview source branch: research-version
 
 ## Current state snapshot
 
-Checked 2026-12-22 (`npm run validate:all` passes at `248ee12`): 263 final opportunity records and 0 current job-opening records. The other figures below are the 2026-09-09 snapshot and were not recounted.
+Checked 2026-12-22: 263 final opportunity records, 25 of them upcoming, and 0 current job-opening records. No record holds a confirmed vendor or a vendor, local, or labor candidate, so no page may imply one. The other figures below are the 2026-09-09 snapshot and were not recounted.
 
 Repo-visible state as of 2026-09-09:
 
 ```text
 Public app type: static GitHub Pages job knowledge base / work research app
-Public navigation: Home, Opportunities, Calendar, Map, Employers, IATSE, Contribute
+Public navigation: Home, Events, Calendar, Map, Employers, IATSE, Market, Contribute, Learn Skills
 Schedule: functional by direct URL only; off header navigation pending rebuild
 Active opportunity package: data/packages/opportunities-2026.js
 Current active opportunity count: 254 opportunity records
@@ -56,7 +56,7 @@ Vacancy evidence schema: data/packages/JOB_OPENING_RECORD_SCHEMA.md
 Backend/auth/database/payment/scraping: none
 ```
 
-The shared job-knowledge-base visual layer is loaded on Home, Employers, Market, Opportunities, IATSE, Calendar, and Map. It normalizes the visual system into a professional dark teal/blue information interface while preserving each page's existing public copy.
+The shared job-knowledge-base visual layer is loaded on every page, in dark and light themes. It normalizes the visual system into a professional dark teal/blue information interface while preserving each page's existing public copy.
 
 The Employers page can now render source-backed current vacancies when `RESOURCE_JOB_OPENINGS` contains validated records. The empty starter package is intentional. Atlas must not turn general employer profiles into fictional current jobs.
 
@@ -156,21 +156,21 @@ Schedule remains functional by direct URL and browser-local storage, but is inte
 
 ### Header / footer navigation rule
 
-> **As of 2026-12-22:** the pages no longer share one header. Home and Market show Home, Employers, Market, Events, IATSE and Learn Skills. Employers shows the same plus a second row (Calendar, Map, Contribute). Opportunities, Calendar, Map and IATSE show the list below. Home is now a static employer-first page with no Guide callout.
-
-Current public header navigation remains:
+Every page carries the same static header, with its own link marked `aria-current="page"`. `validate:static-app` compares each page with the list below. No script rewrites the header.
 
 ```text
 Home
-Opportunities
+Events          (opportunities.html)
 Calendar
 Map
 Employers
 IATSE
+Market
 Contribute
+Learn Skills    (thecrewblueprint.com)
 ```
 
-Guide and Sources are footer/reference links, not header nav links. The Guide also appears as a home-page callout between the nav bar and the first home card. Sources remains a central audit/source page and must stay reachable from the footer/reference flow and contextual source-page links. Schedule remains off header navigation.
+Guide and Sources are footer/reference links, not header nav links. The Guide also appears as a callout at the end of Home. Sources remains a central audit/source page and must stay reachable from the footer/reference flow and contextual source-page links. Schedule remains off header navigation.
 
 ## Employer decision model
 
@@ -286,13 +286,23 @@ Current page-specific filter direction:
 
 ```text
 opportunities.html: text search (name, city, venue, producer), state, department, producer/promoter, date/month, year
-calendar.html: date/month, year, plus page-specific calendar controls
+calendar.html: state, date/month, year, plus page-specific calendar controls
 map.html: state, date/month, year; no department filter in current UI
 employers.html: text search, department, role-path experience band, state, employer type, browser-local application status
 sources.html: festival, department, employer
-iatse.html: text search for local number, city, state, state abbreviation, craft, district, and organization family
+iatse.html: state, and text search for local number, city, state, state abbreviation, craft, district, and organization family
 schedule.html: date/month, direct URL only while off public navigation
 ```
+
+Filters are written to the page address and read back from it, so a view can be shared, bookmarked, or returned to. An open record has its own address, and the browser Back button closes it:
+
+```text
+opportunities.html?event=<id>     employers.html?company=<id>     iatse.html?local=<number>|<district>
+```
+
+### Links between records
+
+`window.AtlasLinks` in `assets/atlas-core-v2.js` owns the links between events, employers, and locals. They use only recorded values: an exact producer name, a state, or a department. Area matches must always be labelled as such, because sharing a state is not evidence that a company or local works an event.
 
 Opportunities paginate 10 per page. Employers paginate 12 per page. Changing employer decision filters resets the employer result page to page 1. The IATSE local directory remains a retained partial snapshot and should not be described as a complete current national directory.
 
@@ -306,7 +316,9 @@ assets/atlas-job-kb.css
 assets/atlas-v3-home.css
 assets/atlas-core-v2.js
 assets/approx-date-labels.js
-assets/festival-modal-public-safe.js
+assets/theme-toggle.js
+assets/market-v3.js
+assets/map-state-boundary-overlay.js
 assets/calendar-interactive.js
 assets/map-page-static.js
 assets/employers-department-browser.js
@@ -329,6 +341,7 @@ data/packages/opportunity-coords.js
 data/packages/festival-research-master-list.js
 data/packages/branch-research-manifest.js
 tools/validate-job-openings.js
+tools/query-atlas.js
 ```
 
 `assets/atlas-job-kb.css` is a shared visual normalization layer. It owns palette and common information-surface styling for the primary workflow pages. It should not contain data logic.
@@ -346,6 +359,7 @@ assets/confidence-badges.js
 assets/opportunities-promoter-filter.js
 assets/opportunities-date-sort.js
 assets/iatse-page.js
+assets/festival-modal-public-safe.js   (core now shows only confirmed event contacts itself)
 ```
 
 `assets/research-queue-page.js` is intentionally active only for the supplemental `analytics.html` audit queue. It must not be moved into primary public navigation, cards, modals, map popups, schedule cards, or public filters unless Aaron explicitly changes app scope.
@@ -375,12 +389,12 @@ Representative load order:
 <script src="data/packages/production-branches.js?v=multi2"></script>
 <script src="data/packages/opportunities-2026.js?v=source20261219"></script>
 <script src="data/packages/us-employers.js?v=multi1"></script>
-<script src="data/iatse-us-local-directory.js?v=iatse-dir2"></script>
+<script src="data/iatse-us-local-directory.js?v=iatse-dir3"></script>
 <script src="data/packages/opportunity-taxonomy.js?v=taxonomy2"></script>
-<script src="data/packages/research-queue-route-updates.js?v=route1"></script>
+<script src="data/packages/research-queue-route-updates.js?v=route2"></script>
 <script src="data/packages/opportunity-rollover-2027.js?v=rollover2"></script>
 <script src="data/packages/public-cycle-scope.js?v=cycle1"></script>
-<script src="assets/atlas-core-v2.js?v=multi36"></script>
+<script src="assets/atlas-core-v2.js?v=multi37"></script>
 <script src="assets/approx-date-labels.js?v=approx1"></script>
 ```
 
@@ -388,14 +402,30 @@ Representative load order:
 
 ```html
 <script src="data/packages/current-job-openings.js?v=jobs1"></script>
-<script src="assets/employers-department-browser.js?v=dept20"></script>
+<script src="assets/employers-department-browser.js?v=dept21"></script>
 ```
 
-and loads `assets/atlas-job-kb.css?v=kb1`.
+and loads `assets/atlas-job-kb.css?v=kb2`.
 
-Home, Market, Opportunities, IATSE, Calendar, and Map also load `assets/atlas-job-kb.css?v=kb1` for shared visual normalization.
+Every other page also loads `assets/atlas-job-kb.css?v=kb2` for shared visual normalization.
 
 Do not add `async` or `defer` to data/runtime package scripts unless the runtime dependency model is deliberately redesigned and validated.
+
+## Querying the merged data from Node
+
+`tools/query-atlas.js` is the supported way for scripts and agents to read the data. It is read-only, runs the same packages in the same order as `opportunities.html`, and returns the records the public site can show. Do not parse the package files separately: that misses the 2027 rollover.
+
+```text
+node tools/query-atlas.js events --state TX --upcoming
+node tools/query-atlas.js events --from 2027-03-01 --to 2027-05-31 --branch audio --json
+node tools/query-atlas.js events --employer dwp
+node tools/query-atlas.js event coachella-2027
+node tools/query-atlas.js employers --state NV --branch rigging
+node tools/query-atlas.js locals --state DC
+node tools/query-atlas.js branches
+```
+
+`npm run validate:query` tests it.
 
 ## IATSE institutional-intelligence boundary
 

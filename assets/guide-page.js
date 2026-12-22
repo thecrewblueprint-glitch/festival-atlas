@@ -12,20 +12,21 @@
       '<div class="notice"><b>Use it as a public research map:</b> Production Atlas points to publicly available information and planning signals. It does not guarantee work, confirm private vendor lists, or replace direct verification with official event, company, or union sources.</div>'+
       '<h3>Fast workflow</h3>'+
       '<div class="steps">'+
-        step('1','Start on the home page','The home page orients you to the main pages — find events, find employers, and plan the year — and highlights a sample of upcoming festivals.')+
-        step('2','Browse Opportunities','Search by festival name, city, venue, or producer, or use the State, Department, Promoter, and Date filters to narrow the list. Open a festival for public dates, location, departments, the approximate production window, and confirmed event-specific contacts when available.')+
-        step('3','Check timing in Calendar','Use Month or Week view to compare public festival show dates against approximate work windows. The muted blue outline is the planning window; the gold segment is the public show-date span.')+
-        step('4','Use Map for travel planning','Use the static U.S. map to compare regional work clusters and travel logic. Marker placement is approximate and intended for planning, not surveying.')+
-        step('5','Research Employers by department','Use Employers to find public companies and vendor contacts organized by the departments they hire in. These are industry contacts and may or may not be tied to a specific festival.')+
+        step('1','Start on the home page','Pick a state and a department, then go straight to upcoming events, employers, or union locals. The next shows are listed below that.')+
+        step('2','Browse Events','Search by name, city, venue, or producer, or filter by state, department, promoter, month, and year. Open an event for its dates, place, producer, the employers that cover that state, the union locals listed there, and its sources.')+
+        step('3','Check timing in Calendar','Filled dots are show days. Outlined dots are estimated build or strike days. The list under the month names each event.')+
+        step('4','Use Map for travel planning','See which shows are near each other. A number on a marker means several events share that spot. Marker placement is approximate.')+
+        step('5','Research Employers by department','Filter by department and state, then open the official careers or application page. Keep track with “My application list”, which stays in your browser. These are general routes and may not be tied to a specific event.')+
         step('6','Check Sources, then contribute','Use Sources for public reference links and verify before acting. If you have information that can help fill a gap, submit it on the Contribute page.')+
       '</div>'+
       '<h3>Pages</h3>'+
       '<div class="grid">'+
-        card('Home','Orientation to the main pages, a sample of upcoming festivals, and quick links to festivals, employers, the calendar, IATSE join guidance, the Map, and the Contribute page.')+
-        card('Opportunities','Festival cards with public dates, city and state, venue when known, the approximate production window, producer or promoter when public, departments, and public contact notes. Search by name, city, venue, or producer, with state, department, promoter, and date filters. Results show 10 per page.')+
-        card('Calendar','Interactive Month and Week planning view. The outer muted blue bar is the approximate work window; the inner gold bar is the public festival show days.')+
-        card('Map','Static clickable U.S. festival map for regional planning, nearby work clusters, and travel routing.')+
+        card('Home','Find work by state and department, see the next shows, and reach every main page.')+
+        card('Events','Upcoming events with public dates, place, producer when known, and the approximate production window. Results show 10 per page. Filters stay in the page address, so you can share or bookmark a search.')+
+        card('Calendar','Month and week views of show dates with approximate work windows.')+
+        card('Map','Clickable U.S. map of upcoming events for travel planning.')+
         card('Employers','Public companies and vendor contacts in the live-event production industry, organized by the departments they hire in. Department fit is an industry research aid, not confirmation that a company is working a specific festival.')+
+        card('Market','Background on how labor providers, production companies, promoters, and unions differ.')+
         card('Sources','Central page for public source links, kept separate so cards, popups, and modals stay focused on work mapping.')+
         card('Contribute','Submit festival research data or feedback on the app. Submissions are reviewed before any information is used.')+
         card('IATSE','How to join IATSE and get union live-event work — the overhire-to-membership path, permit vs. member, and a searchable directory of U.S. locals. Independent research aid; verify details directly with the local.')+

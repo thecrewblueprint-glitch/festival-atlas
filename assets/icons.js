@@ -101,19 +101,6 @@
   ];
 
   // ── Nav href → icon mapping ──────────────────────────────────────────────
-  var NAV_MAP = {
-    'index.html':        'ico-home',
-    'guide.html':        'ico-guide',
-    'opportunities.html':'ico-opportunities',
-    'calendar.html':     'ico-calendar',
-    'map.html':          'ico-map',
-    'employers.html':    'ico-employers',
-    'sources.html':      'ico-sources',
-    'schedule.html':     'ico-schedule',
-    'contribute.html':   'ico-contribute',
-    'feedback.html':     'ico-feedback',
-    'iatse.html':        'ico-iatse'
-  };
 
   // ── Helpers ──────────────────────────────────────────────────────────────
   function makeIcon(id, extraClass) {
@@ -142,11 +129,10 @@
     s.id = 'pa-icon-styles';
     s.textContent =
       '.pa-icon{display:inline-block;width:1em;height:1em;vertical-align:-.125em;flex-shrink:0}'+
-      '.pa-icon-nav{width:14px;height:14px;margin-right:5px;vertical-align:-.18em;opacity:.85}'+
       '.pa-icon-dept{width:16px;height:16px;margin-right:6px;vertical-align:-.2em;opacity:.82}'+
       '.pa-icon-ext{width:10px;height:10px;margin-left:3px;opacity:.48;vertical-align:.06em}'+
       '.pa-icon-btn{width:13px;height:13px;margin-right:4px;vertical-align:-.16em}'+
-      'a.btn .pa-icon-nav,a.btn .pa-icon-ext{display:none}';
+      'a.btn .pa-icon-ext{display:none}';
     (document.head||document.documentElement).appendChild(s);
   }
 
@@ -162,26 +148,10 @@
     body.insertBefore(div, body.firstChild||null);
   }
 
-  // ── Nav enhancement ──────────────────────────────────────────────────────
-  function enhanceNav() {
-    var links = document.querySelectorAll('.navInner a');
-    for (var i=0;i<links.length;i++) {
-      var a = links[i];
-      if (a.querySelector('.pa-icon-nav')) continue;
-      var href = a.getAttribute('href')||'';
-      var iconId = null;
-      for (var key in NAV_MAP) {
-        if (href.indexOf(key)!==-1) { iconId=NAV_MAP[key]; break; }
-      }
-      if (!iconId && (href==='/'||href==='./'||href==='.')) iconId='ico-home';
-      if (iconId) a.insertBefore(makeIcon(iconId,'pa-icon-nav'), a.firstChild);
-    }
-  }
-
   // ── Department heading enhancement ───────────────────────────────────────
   function enhanceDeptHeadings(root) {
     root = root || document;
-    var sel = root.querySelectorAll('.branch h4,.pathway h4,.employer-dept-heading');
+    var sel = root.querySelectorAll('.branch h4,.employer-dept-heading');
     for (var i=0;i<sel.length;i++) {
       var h = sel[i];
       if (h.querySelector('.pa-icon-dept')) continue;
@@ -258,7 +228,6 @@
     injectStyles();
     injectSprite();
     addPWAMeta();
-    enhanceNav();
     enhanceDeptHeadings();
     enhanceExternalLinks();
     enhanceResetBtn();

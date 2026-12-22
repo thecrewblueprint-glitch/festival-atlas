@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const NOW = '2026-12-22T12:00:00';
 
-async function open(page) {
+async function open(page, search = '') {
   const html = read(page);
   const nodes = new Map();
   const node = () => ({ innerHTML: '', textContent: '', value: '', dataset: {}, style: {}, options: [], tagName: 'DIV', handlers: {},
@@ -26,9 +26,10 @@ async function open(page) {
   const store = new Map();
   class FixedDate extends Date { constructor(...a) { super(...(a.length ? a : [NOW])); } }
   const ctx = { console, URLSearchParams, Date: FixedDate, Event: class {}, setTimeout() {}, clearTimeout() {},
-    localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, v) }, location: { search: '' } };
+    localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, v) }, location: { search } };
   ctx.window = ctx;
-  ctx.document = { readyState: 'loading', body: { dataset: { page: /<body[^>]*data-page="([^"]+)"/.exec(html)[1] } }, activeElement: null,
+  ctx.addEventListener = () => {};
+  ctx.document = { readyState: 'loading', body: { classList: { add() {}, remove() {} }, dataset: { page: /<body[^>]*data-page="([^"]+)"/.exec(html)[1] } }, activeElement: null,
     querySelector: get, querySelectorAll: () => [], getElementById: id => get('#' + id), addEventListener(n, fn) { if (n === 'DOMContentLoaded') ready.push(fn); },
     createElement: node, head: { appendChild(el) { if (el.src) { vm.runInContext(read(el.src.split('?')[0]), ctx); el.onload(); } } } };
   vm.createContext(ctx);
@@ -74,9 +75,9 @@ test('department detail lists each event once and resolves older company slugs',
     if (branch.id === 'audio') assert.ok(count(modal(), '<b>Clair Global U.S.</b>') > 20);
   }
 });
-test('filters stay outside the nav list that site-footer.js rebuilds', () => {
+test('filters stay outside the header nav', () => {
   for (const page of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
-    assert.doesNotMatch(read(page), /<div class="navInner">(?:(?!<\/div>)[\s\S])*id="filters"/, page);
+    assert.doesNotMatch(read(page), /<nav class="navInner"(?:(?!<\/nav>)[\s\S])*id="filters"/, page);
   }
 });
 test('each data package has one cache version across pages', () => {
@@ -85,4 +86,31 @@ test('each data package has one cache version across pages', () => {
     for (const m of read(page).matchAll(/src="(data\/[^"?]+)\?v=([^"]+)"/g)) (versions[m[1]] ||= new Set()).add(m[2]);
   }
   assert.deepEqual(Object.entries(versions).filter(([, v]) => v.size > 1).map(([k]) => k), []);
+});
+
+test('event detail names no crew employer unless one is recorded as confirmed', async () => {
+  const { ctx, modal } = await open('opportunities.html');
+  const event = ctx.scopedOpportunities.find(o => o.id === 'edc-las-vegas-2027');
+  ctx.openOpportunity(event.id);
+  await new Promise(resolve => setTimeout(resolve, 5));
+  assert.match(modal(), /No crew employer is confirmed for this event yet/);
+  assert.match(modal(), /employers\.html\?company=insomniac/);
+  assert.match(modal(), /employers\.html\?state=NV&amp;branch=/);
+  assert.match(modal(), /iatse\.html\?state=NV/);
+  assert.match(modal(), /does not say which local, if any, covers this event/);
+  assert.match(modal(), /map\.html\?state=NV/);
+  assert.match(modal(), /sources\.html\?festival=EDC%20Las%20Vegas/);
+});
+test('no page shows confirmed vendors, because no record holds any', async () => {
+  const { ctx, modal } = await open('matrix.html');
+  assert.equal(ctx.RESOURCE_OPPORTUNITIES.filter(o => ['confirmedVendors', 'vendorCandidates', 'iatseLocalCandidates', 'nonunionLaborCandidates'].some(k => (o[k] || []).length)).length, 0);
+  ctx.openBranch('audio');
+  await new Promise(resolve => setTimeout(resolve, 5));
+  assert.match(modal(), /None is confirmed for this event/);
+  assert.doesNotMatch(modal(), /Confirmed for this event/);
+});
+test('home lists the next shows from the data', async () => {
+  const { ctx, app } = await open('index.html');
+  assert.ok(app().includes(`All ${upcoming(ctx).length} upcoming events`));
+  assert.match(app(), /guide-home-callout/);
 });

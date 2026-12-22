@@ -48,7 +48,6 @@ const requiredSharedFiles = [
   'assets/map-page-static.js',
   'assets/employers-department-browser.js',
   'assets/sources-employer-links.js',
-  'assets/festival-modal-public-safe.js',
   'assets/site-footer.js',
   'assets/icons.js',
   'data/packages/opportunity-taxonomy.js',
@@ -73,7 +72,8 @@ const retiredRuntimeReferences = [
   'assets/opportunities-promoter-filter.js',
   'assets/opportunities-date-sort.js',
   'assets/iatse-page.js',
-  'assets/confidence-badges.js'
+  'assets/confidence-badges.js',
+  'assets/festival-modal-public-safe.js'
 ];
 
 const legacyBridgeMarkers = [
@@ -187,7 +187,24 @@ allPageText.forEach(({ file, content }) => {
 const footer = exists('assets/site-footer.js') ? read('assets/site-footer.js') : '';
 check(footer.includes('guide.html'), 'site-footer.js does not include Guide footer link');
 check(footer.includes('sources.html'), 'site-footer.js does not include Sources footer link');
-check(footer.includes('normalizeNav'), 'site-footer.js does not normalize header nav');
+check(!footer.includes('navInner'), 'site-footer.js rewrites the header nav; the header is static markup on every page');
+
+// Every page carries the same header links, in the same order, with itself marked.
+const HEADER_LINKS = 'index.html opportunities.html calendar.html map.html employers.html iatse.html market.html contribute.html https://thecrewblueprint.com/';
+fs.readdirSync(root).filter(name => name.endsWith('.html')).forEach(page => {
+  const nav = /<nav class="navInner"[^>]*>([\s\S]*?)<\/nav>/.exec(read(page));
+  check(Boolean(nav), `${page} has no shared header nav`);
+  if (!nav) return;
+  const links = [...nav[1].matchAll(/<a ([^>]*)>/g)].map(m => ({ href: /href="\/?([^"]+)"/.exec(m[1])[1], current: m[1].includes('aria-current="page"') }));
+  check(links.map(l => l.href).join(' ') === HEADER_LINKS, `${page} header links differ from the shared list`);
+  const current = links.filter(l => l.current).map(l => l.href).join();
+  check(current === (HEADER_LINKS.split(' ').includes(page) ? page : ''), `${page} marks the wrong page as current: "${current}"`);
+});
+// The paused planning tool must not be advertised anywhere.
+fs.readdirSync(root).filter(name => name.endsWith('.html')).concat(assetScriptsForText()).forEach(rel => {
+  check(!/Plan Work|href="\/?workspace\.html/.test(read(rel)), `${rel} points visitors to the paused Work Run Builder`);
+});
+function assetScriptsForText() { return fs.readdirSync(file('assets')).filter(name => name.endsWith('.js')).map(name => 'assets/' + name); }
 check(footer.includes('guide.html') && footer.includes('sources.html'), 'site-footer.js missing footer-only Guide/Sources support');
 check(footer.includes('thecrewblueprint-glitch.github.io/thecrewblueprint/'), 'site-footer.js is missing the sibling Crew Blueprint training link');
 
