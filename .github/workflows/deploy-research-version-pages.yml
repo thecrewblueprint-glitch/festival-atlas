@@ -72,8 +72,9 @@ jobs:
             --exclude='node_modules' \
             --exclude='package.json' \
             --exclude='package-lock.json' \
-            --exclude='README.md' \
-            --exclude='ROADMAP.md' \
+            --exclude='*.md' \
+            --exclude='.gitignore' \
+            --exclude='.eslintrc.json' \
             ./ _site/
 
       - name: Upload static site artifact
