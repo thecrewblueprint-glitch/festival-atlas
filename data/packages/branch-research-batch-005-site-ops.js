@@ -6,7 +6,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_005_SITE_OPS = {
   purpose: 'Opportunity-specific site operations research for folk, jazz, beach, and destination festival targets. These records identify likely public route leads for site management, fencing, sanitation, waste, water, traffic, credentials, public safety coordination, signage, tents, temporary structures, venue operations, and site logistics. No vendor is marked confirmed unless confirmedVendors is populated.',
   targets: [
     {
-      opportunityId: 'newport-folk-festival-2026',
+      opportunityId: 'newport-folk-2026',
       opportunityName: 'Newport Folk Festival',
       status: 'fort_adams_site_ops_route_lead',
       confidence: 'organizer_site_known_vendor_unconfirmed',
@@ -22,7 +22,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_005_SITE_OPS = {
       nextAction: 'Verify Fort Adams event requirements, site map, sanitation/waste/water vendors, gate/credential plan, and Rhode Island/New England site operations vendor routes.'
     },
     {
-      opportunityId: 'newport-jazz-festival-2026',
+      opportunityId: 'newport-jazz-2026',
       opportunityName: 'Newport Jazz Festival',
       status: 'fort_adams_site_ops_route_lead',
       confidence: 'organizer_site_known_vendor_unconfirmed',

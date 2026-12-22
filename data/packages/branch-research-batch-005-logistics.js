@@ -6,7 +6,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_005_LOGISTICS = {
   purpose: 'Opportunity-specific logistics research for folk, jazz, beach, and destination festival targets. These records identify likely public route leads for trucking, freight, rentals, storage, yard operations, forklifts, carts, radios, site movement, runner routes, dock/receiving, vendor deliveries, and production logistics labor. No vendor is marked confirmed unless confirmedVendors is populated.',
   targets: [
     {
-      opportunityId: 'newport-folk-festival-2026',
+      opportunityId: 'newport-folk-2026',
       opportunityName: 'Newport Folk Festival',
       status: 'fort_adams_logistics_route_lead',
       confidence: 'organizer_site_known_vendor_unconfirmed',
@@ -22,7 +22,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_005_LOGISTICS = {
       nextAction: 'Verify Fort Adams load-in routes, delivery windows, park vehicle restrictions, rental vendors, cart/forklift support, and New England production logistics labor routes.'
     },
     {
-      opportunityId: 'newport-jazz-festival-2026',
+      opportunityId: 'newport-jazz-2026',
       opportunityName: 'Newport Jazz Festival',
       status: 'fort_adams_logistics_route_lead',
       confidence: 'organizer_site_known_vendor_unconfirmed',

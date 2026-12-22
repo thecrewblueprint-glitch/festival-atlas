@@ -22,7 +22,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_004_POWER = {
       nextAction: 'Confirm current Dreamstate SoCal site/date, search Insomniac vendor credits, identify Southern California temporary power vendors, and verify site utility requirements.'
     },
     {
-      opportunityId: 'crssd-festival-2026',
+      opportunityId: 'crssd-2026',
       opportunityName: 'CRSSD Festival',
       status: 'route_lead',
       confidence: 'promoter_site_known_power_vendor_unconfirmed',
@@ -38,7 +38,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_004_POWER = {
       nextAction: 'Verify CRSSD site plan, Waterfront Park rules, San Diego temporary power vendors, and any permits naming electrical or generator contractors.'
     },
     {
-      opportunityId: 'portola-music-festival-2026',
+      opportunityId: 'portola-2026',
       opportunityName: 'Portola Music Festival',
       status: 'likely_goldenvoice_pier_power_route',
       confidence: 'producer_site_known_power_vendor_unconfirmed',

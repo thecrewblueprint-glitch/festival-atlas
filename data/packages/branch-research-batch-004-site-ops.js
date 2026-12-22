@@ -22,7 +22,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_004_SITE_OPS = {
       nextAction: 'Confirm current Dreamstate SoCal site/date, review venue rules, search Insomniac vendor credits, and identify Southern California site infrastructure and sanitation routes.'
     },
     {
-      opportunityId: 'crssd-festival-2026',
+      opportunityId: 'crssd-2026',
       opportunityName: 'CRSSD Festival',
       status: 'waterfront_site_ops_route_lead',
       confidence: 'promoter_site_known_vendor_unconfirmed',
@@ -38,7 +38,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_004_SITE_OPS = {
       nextAction: 'Verify Waterfront Park event requirements, current site map, city permit conditions, sanitation/waste providers, fencing/gate layout, and San Diego site ops vendor routes.'
     },
     {
-      opportunityId: 'portola-music-festival-2026',
+      opportunityId: 'portola-2026',
       opportunityName: 'Portola Music Festival',
       status: 'likely_goldenvoice_pier_site_ops_route',
       confidence: 'producer_site_known_vendor_unconfirmed',

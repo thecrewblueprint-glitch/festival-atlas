@@ -257,6 +257,48 @@ if (exists(masterListFile)) {
   warn.push(`Missing optional festival research intake asset: ${masterListFile}`);
 }
 
+// ---------------------------------------------------------------------------
+// References between packages: every opportunity id must exist, and a record
+// about one year must not point at another year's edition when Atlas holds both.
+// ---------------------------------------------------------------------------
+
+function loadWindow(rel) {
+  const sandbox = makeSandbox();
+  return runJs(rel, sandbox) ? sandbox.window : {};
+}
+let referenceCount = 0;
+const missingEditions = [];
+function checkReference(id, label) {
+  referenceCount += 1;
+  check(finalSeen.has(id), `${label}: opportunityId "${id}" matches no opportunity record`);
+}
+fs.readdirSync(file('data/packages')).filter(name => /^branch-research-batch-.*\.js$/.test(name)).forEach(name => {
+  Object.values(loadWindow(`data/packages/${name}`)).forEach(batch => (batch.targets || []).forEach(target => {
+    checkReference(target.opportunityId, `${name} "${target.opportunityName}"`);
+  }));
+});
+Object.keys(loadWindow('data/packages/opportunity-coords.js').RESOURCE_OPP_COORDS || {}).forEach(id => checkReference(id, 'opportunity-coords.js'));
+((loadWindow(masterListFile).PRODUCTION_ATLAS_FESTIVAL_RESEARCH_MASTER_LIST || {}).records || []).forEach(record => {
+  if (!record.opportunityId) return;
+  const label = `Festival master sequence ${record.sequence} (${record.name} ${record.year})`;
+  checkReference(record.opportunityId, label);
+  const idYear = /-(20\d\d)$/.exec(record.opportunityId);
+  if (!idYear || Number(idYear[1]) === record.year) return;
+  const sameYearId = record.opportunityId.replace(/20\d\d$/, record.year);
+  check(!finalSeen.has(sameYearId), `${label}: points to ${record.opportunityId} but ${sameYearId} exists`);
+  if (!finalSeen.has(sameYearId)) missingEditions.push(`${record.name} ${record.year}`);
+});
+
+// A state name inside a longer place name is not that state.
+const localStates = (((loadWindow('data/iatse-us-local-directory.js').IATSE_US_LOCAL_DIRECTORY) || {}).locals || []);
+check(localStates.length > 0, 'IATSE directory exposes no locals');
+localStates.forEach(local => {
+  const rest = local.jurisdiction.replace(/Washington, DC|West Virginia|Kansas City/g, '');
+  ['Washington', 'Virginia', 'Kansas'].forEach(state => {
+    check(!local.states.includes(state) || new RegExp(`\\b${state}\\b`).test(rest), `IATSE Local ${local.local} (${local.jurisdiction}) is listed under ${state}`);
+  });
+});
+
 if (warn.length) {
   console.warn('\nWarnings:');
   warn.forEach(m => console.warn(`  - ${m}`));
@@ -273,3 +315,5 @@ console.log(`Total final records: ${records.length}`);
 console.log(`Active: ${activeCount} (${sourcedCount} sourced, ${unsourcedCount} without source URL)`);
 console.log(`Inactive (hidden): ${inactiveCount}`);
 console.log('Separate 2027 rollover and festival master-list validation complete.');
+console.log(`Opportunity references checked: ${referenceCount}.`);
+if (missingEditions.length) console.log(`Master-list editions with no opportunity record of their own year: ${missingEditions.join(', ')}.`);

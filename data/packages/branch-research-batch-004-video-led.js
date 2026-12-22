@@ -23,7 +23,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_004_VIDEO_LED = {
       nextAction: 'Verify current Dreamstate SoCal date/site, confirm whether production is handled through Insomniac/Live Nation hiring, and search vendor portfolios for Dreamstate LED, visual, and video credits.'
     },
     {
-      opportunityId: 'crssd-festival-2026',
+      opportunityId: 'crssd-2026',
       opportunityName: 'CRSSD Festival',
       status: 'route_lead',
       confidence: 'promoter_and_site_known_vendor_unconfirmed',
@@ -39,7 +39,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_004_VIDEO_LED = {
       nextAction: 'Confirm current CRSSD dates and stage layout, check FNGRS CRSSD production contacts, search local San Diego video/LED vendors, and verify site restrictions for LED walls, camera positions, and cable/data runs.'
     },
     {
-      opportunityId: 'portola-music-festival-2026',
+      opportunityId: 'portola-2026',
       opportunityName: 'Portola Music Festival',
       status: 'likely_goldenvoice_video_led_route',
       confidence: 'producer_and_site_confirmed_vendor_unconfirmed',

@@ -6,7 +6,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_001_STAGING = {
   purpose: 'Opportunity-specific staging and temporary-structure research for the first high-value work-year targets. These records identify confirmed public facts, likely staging route leads, and next actions. They do not claim a staging vendor is confirmed unless a source directly ties that vendor to the event.',
   targets: [
     {
-      opportunityId: 'bottlerock-2026',
+      opportunityId: 'bottlerock-napa-2026',
       opportunityName: 'BottleRock Napa Valley',
       status: 'route_lead',
       confidence: 'unconfirmed_route_lead',

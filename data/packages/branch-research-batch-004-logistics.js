@@ -22,7 +22,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_004_LOGISTICS = {
       nextAction: 'Confirm current site/date, venue load-in rules, Insomniac logistics contacts, rental providers, truck windows, cart/forklift providers, and Southern California logistics labor routes.'
     },
     {
-      opportunityId: 'crssd-festival-2026',
+      opportunityId: 'crssd-2026',
       opportunityName: 'CRSSD Festival',
       status: 'waterfront_logistics_route_lead',
       confidence: 'promoter_site_known_vendor_unconfirmed',
@@ -38,7 +38,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_004_LOGISTICS = {
       nextAction: 'Verify Waterfront Park load-in restrictions, city delivery rules, rental providers, truck staging, cart/forklift support, and San Diego logistics labor routes.'
     },
     {
-      opportunityId: 'portola-music-festival-2026',
+      opportunityId: 'portola-2026',
       opportunityName: 'Portola Music Festival',
       status: 'likely_goldenvoice_pier_logistics_route',
       confidence: 'producer_site_known_vendor_unconfirmed',
