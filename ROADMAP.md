@@ -266,4 +266,4 @@ Do not expand into backend, login, payment, public personal-contact databases, o
 
 ---
 
-_Freshness 2026-12-22: relative links checked only; content not re-verified on this date._
+_Freshness 2026-12-22: read; dated or historical record, body left as written._
