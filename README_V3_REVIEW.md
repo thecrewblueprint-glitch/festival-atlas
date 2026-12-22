@@ -13,3 +13,7 @@ Start here:
 The Crew Blueprint is the separate training product. Production Atlas does not ingest learner progress or course bodies.
 
 Private Deadhang Labor LLC / Market Strategy commercial intelligence is not published in Production Atlas.
+
+---
+
+_Freshness 2026-12-22: read; current-state claims checked, no correction needed._

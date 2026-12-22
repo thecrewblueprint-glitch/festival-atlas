@@ -27,3 +27,7 @@ Product/site/data behavior is not changed by this governance model.
 5. Reuse an existing matching PR when possible rather than creating duplicate work.
 6. Run `npm run validate:all` when executable before integrating substantive changes; if it cannot be run, record that accurately.
 7. Merge only with applicable owner authority, then verify accepted `research-version` state.
+
+---
+
+_Freshness 2026-12-22: read; current-state claims checked, no correction needed._
