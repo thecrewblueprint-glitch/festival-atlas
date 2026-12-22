@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION whenever the precached list below changes.
-var CACHE_VERSION = 'atlas-shell-v5';
+var CACHE_VERSION = 'atlas-shell-v6';
 
 // Versioned entries must match the ?v= tags the pages request; cache keys
 // include the query string. validate:static-app enforces this.
@@ -13,7 +13,7 @@ var PRECACHE = [
   '/assets/atlas-v3-home.css?v=v3-3',
   '/assets/atlas-job-kb.css?v=kb1',
   '/assets/atlas.css?v=atlas10',
-  '/assets/atlas-core-v2.js?v=multi34',
+  '/assets/atlas-core-v2.js?v=multi35',
   '/assets/site-footer.js?v=footer22',
   '/assets/icons.js?v=icons1'
 ];
