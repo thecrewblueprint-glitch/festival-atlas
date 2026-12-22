@@ -120,6 +120,7 @@ Before saying a substantive change is complete/ready to integrate:
 - `validate:static-app` — required files/pages, shared UI constraints, collaboration-log metadata, asset reachability/version rules, and other static guarantees;
 - `validate:job-openings` — vacancy record evidence rules;
 - `validate:service-worker` — offline cache behavior tests;
+- `validate:page-rendering` — shared-runtime pages render, and expose every upcoming record;
 - `audit` — repository audit watcher (warnings do not fail it).
 
 If validation behavior and this prose ever diverge, investigate the validator before changing either. Do not bypass a failing gate without explicit owner authority.

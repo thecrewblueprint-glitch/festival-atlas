@@ -19,9 +19,9 @@
   };
   var STATE_NAMES={
     'AL':'Alabama','AZ':'Arizona','CA':'California','CO':'Colorado',
-    'FL':'Florida','GA':'Georgia','IL':'Illinois','MN':'Minnesota',
-    'NC':'North Carolina','NJ':'New Jersey','NV':'Nevada','NY':'New York',
-    'OH':'Ohio','OR':'Oregon','SC':'South Carolina','TN':'Tennessee',
+    'FL':'Florida','GA':'Georgia','IL':'Illinois','MA':'Massachusetts','MI':'Michigan',
+    'MN':'Minnesota','NC':'North Carolina','NJ':'New Jersey','NV':'Nevada','NY':'New York',
+    'OH':'Ohio','OR':'Oregon','PA':'Pennsylvania','SC':'South Carolina','TN':'Tennessee',
     'TX':'Texas','VA':'Virginia','WA':'Washington','WI':'Wisconsin'
   };
 
@@ -333,7 +333,8 @@
     if(filtersEl&&!filtersEl.dataset.employerDepartmentBrowser){
       filtersEl.dataset.employerDepartmentBrowser='true';
       filtersEl.addEventListener('input',function(){setTimeout(render,0)},true);
-      filtersEl.addEventListener('change',function(){setTimeout(render,0)},true);
+      // Text inputs fire change on blur; re-rendering then would drop the click that caused it.
+      filtersEl.addEventListener('change',function(e){if(e.target.tagName==='SELECT')setTimeout(render,0)},true);
       var reset=$('#reset');
       if(reset)reset.onclick=function(){Array.prototype.slice.call(filtersEl.querySelectorAll('input,select')).forEach(function(input){input.value=''});render()};
     }

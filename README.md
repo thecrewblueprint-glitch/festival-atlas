@@ -380,7 +380,7 @@ Representative load order:
 <script src="data/packages/research-queue-route-updates.js?v=route1"></script>
 <script src="data/packages/opportunity-rollover-2027.js?v=rollover2"></script>
 <script src="data/packages/public-cycle-scope.js?v=cycle1"></script>
-<script src="assets/atlas-core-v2.js?v=multi35"></script>
+<script src="assets/atlas-core-v2.js?v=multi36"></script>
 <script src="assets/approx-date-labels.js?v=approx1"></script>
 ```
 
@@ -388,7 +388,7 @@ Representative load order:
 
 ```html
 <script src="data/packages/current-job-openings.js?v=jobs1"></script>
-<script src="assets/employers-department-browser.js?v=dept19"></script>
+<script src="assets/employers-department-browser.js?v=dept20"></script>
 ```
 
 and loads `assets/atlas-job-kb.css?v=kb1`.
@@ -550,6 +550,7 @@ npm run validate:job-openings
 npm run validate:branch-research
 npm run validate:static-app
 npm run validate:service-worker
+npm run validate:page-rendering
 npm run audit
 npm run validate:all
 ```
