@@ -61,4 +61,4 @@ npm run validate:data
 
 ---
 
-_Freshness 2026-12-22: read; stale current-state claims corrected; dated history left as written._
+_Freshness 2026-12-22: read; dated or historical record, body left as written._

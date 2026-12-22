@@ -1,6 +1,6 @@
 # Production Atlas — Public Roadmap
 
-> **2026-12-22:** this roadmap was last revised 2026-09-09. Record counts and next steps below are dated; run `npm run validate:all` for current counts.
+> **2026-12-22:** this roadmap was last revised 2026-09-09. Record counts and next steps below are dated; run `npm run validate:all` for current counts. Header navigation now differs between pages (see `README.md`).
 
 **Status as of September 9, 2026 · research-version branch**
 

@@ -30,7 +30,7 @@ Pages source: GitHub Actions
 Live preview source branch: research-version
 ```
 
-`research-version` is the intended live working branch. `main` must not be edited, patched, merged into, or used as a live hotfix unless Aaron explicitly says to touch `main`.
+`research-version` is the accepted and deployed branch. Substantive changes go through a work branch and a PR into it (see `AGENTS.md`). `main` must not be edited, patched, merged into, or used as a live hotfix unless Aaron explicitly says to touch `main`.
 
 ## Current state snapshot
 
@@ -102,7 +102,8 @@ Status: complete | incomplete | blocked | superseded
 Created: YYYY-MM-DD
 Review after: YYYY-MM-DD
 Assistant: ChatGPT | Claude | Claude Code | other
-Branch: research-version
+Work branch: <branch>
+Target branch: research-version
 Commit: <sha or range>
 ```
 
@@ -154,6 +155,8 @@ feedback.html     Public app feedback route.
 Schedule remains functional by direct URL and browser-local storage, but is intentionally off public header navigation pending a mobile/usability rebuild.
 
 ### Header / footer navigation rule
+
+> **As of 2026-12-22:** the pages no longer share one header. Home and Market show Home, Employers, Market, Events, IATSE and Learn Skills. Employers shows the same plus a second row (Calendar, Map, Contribute). Opportunities, Calendar, Map and IATSE show the list below. Home is now a static employer-first page with no Guide callout.
 
 Current public header navigation remains:
 
@@ -370,7 +373,7 @@ Representative load order:
 
 ```html
 <script src="data/packages/production-branches.js?v=multi2"></script>
-<script src="data/packages/opportunities-2026.js?v=multi4"></script>
+<script src="data/packages/opportunities-2026.js?v=source20261219"></script>
 <script src="data/packages/us-employers.js?v=multi1"></script>
 <script src="data/iatse-us-local-directory.js?v=iatse-dir2"></script>
 <script src="data/packages/opportunity-taxonomy.js?v=taxonomy2"></script>
@@ -546,6 +549,8 @@ npm run validate:data
 npm run validate:job-openings
 npm run validate:branch-research
 npm run validate:static-app
+npm run validate:service-worker
+npm run audit
 npm run validate:all
 ```
 
@@ -559,6 +564,8 @@ GitHub Actions workflows include:
 When Aaron says continue from a connector-only environment, continue requested edits, state that local validation was not run, and treat human live visual review as the immediate review gate. Do not claim validation passed unless it actually ran or a GitHub Actions result confirms it.
 
 ## Validation status
+
+> **As of 2026-12-22:** `npm run validate:all` passes locally (the audit step reports warnings, mostly older collaboration logs with missing fields). The paragraph below and the first half of "Next action" date from 2026-09-09.
 
 The pre-vacancy normalization head passed the full Production Atlas validation suite and GitHub Pages deployment. The current vacancy-schema/runtime/validator changes require a fresh `validate:all` Actions pass before this work cycle can be marked validated.
 
