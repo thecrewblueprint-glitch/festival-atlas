@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Production Atlas — IATSE Organizations &amp; Worker Routes</title>
-  <link rel="stylesheet" href="assets/atlas.css?v=atlas10">
-  <link rel="stylesheet" href="assets/atlas-job-kb.css?v=kb1">
+  <title>IATSE Locals and Worker Routes — Production Atlas</title>
+  <link rel="stylesheet" href="assets/atlas.css?v=atlas12">
+  <link rel="stylesheet" href="assets/atlas-job-kb.css?v=kb2">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#081116">
@@ -28,31 +28,21 @@
   </style>
 </head>
 <body data-page="iatse">
-  <header class="hero">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-head"><div class="site-head-inner"><a class="site-brand" href="index.html" aria-label="Production Atlas home">Production <span>Atlas</span></a><nav class="navInner" aria-label="Main"><a href="index.html">Home</a><a href="opportunities.html">Events</a><a href="calendar.html">Calendar</a><a href="map.html">Map</a><a href="employers.html">Employers</a><a href="iatse.html" class="active" aria-current="page">IATSE</a><a href="market.html">Market</a><a href="contribute.html">Contribute</a><a class="learn" href="https://thecrewblueprint.com/">Learn Skills ↗</a></nav></div></header>
+<header class="hero">
     <div class="wrap">
       <div class="eyebrow">Production Atlas</div>
-      <h1>IATSE Organizations &amp; Worker Routes</h1>
-      <p>Research IATSE structure, local-union discovery, referral and membership routes, training, and touring without treating them as one national hiring process.</p>
+      <h1>IATSE Locals &amp; Worker Routes</h1>
+      <p>Find the stagehand union local for an area, then see how referral, membership, training, and touring work.</p>
     </div>
   </header>
-  <nav class="nav">
-    <div class="wrap">
-      <div class="navInner">
-        <a href="index.html">Home</a>
-        <a href="opportunities.html">Opportunities</a>
-        <a href="calendar.html">Calendar</a>
-        <a href="map.html">Map</a>
-        <a href="employers.html">Employers</a>
-        <a class="active" href="iatse.html">IATSE</a>
-        <a href="contribute.html">Contribute</a>
-      </div>
-      <div id="filters" class="filters" style="grid-template-columns:1fr auto">
-        <input id="q" aria-label="Search the partial IATSE local snapshot" placeholder="Search local 26, Grand Rapids MI, stagecraft, state, district, or craft…">
-        <button class="btn" id="reset">Reset</button>
-      </div>
-    </div>
-  </nav>
-  <main class="wrap page" id="app"></main>
+<div class="filterbar"><div class="wrap"><div id="filters" class="filters">
+        <input id="q" type="search" aria-label="Search IATSE locals by number, city, or craft" placeholder="Local number, city, or craft…">
+        <select id="stateFilter" aria-label="Filter by state"><option value="">All states</option></select>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div></div></div>
+  <main class="wrap page" id="content"><div id="app"></div></main>
   <div id="stats" class="hiddenRuntime"></div>
   <div id="calendarGrid" class="hiddenRuntime"></div>
   <div id="modal" class="modal">
@@ -65,15 +55,16 @@
   <script src="data/packages/production-branches.js?v=multi2"></script>
   <script src="data/packages/opportunities-2026.js?v=source20261219"></script>
   <script src="data/packages/us-employers.js?v=multi1"></script>
-  <script src="data/iatse-us-local-directory.js?v=iatse-dir2"></script>
+  <script src="data/iatse-us-local-directory.js?v=iatse-dir3"></script>
   <script src="data/iatse-organization-info.js?v=iatseorg2"></script>
   <script src="data/packages/opportunity-taxonomy.js?v=taxonomy2"></script>
-  <script src="data/packages/research-queue-route-updates.js?v=route1"></script>
+  <script src="data/packages/research-queue-route-updates.js?v=route2"></script>
   <script src="data/packages/opportunity-rollover-2027.js?v=rollover2"></script>
-  <script src="assets/atlas-core-v2.js?v=multi35"></script>
+  <script src="data/packages/public-cycle-scope.js?v=cycle1"></script>
+  <script src="assets/atlas-core-v2.js?v=multi37"></script>
   <script src="assets/approx-date-labels.js?v=approx1"></script>
-  <script src="assets/theme-toggle.js?v=theme1"></script>
-  <script src="assets/site-footer.js?v=footer22"></script>
-  <script src="assets/icons.js?v=icons1"></script>
+  <script src="assets/theme-toggle.js?v=theme2"></script>
+  <script src="assets/site-footer.js?v=footer24"></script>
+  <script src="assets/icons.js?v=icons2"></script>
 </body>
 </html>

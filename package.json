@@ -9,10 +9,13 @@
     "validate:branch-research": "node tools/validate-branch-research-packages.js",
     "validate:static-app": "node tools/validate-static-app.js",
     "validate:service-worker": "node --test tools/test-service-worker.cjs",
+    "validate:page-rendering": "node --test tools/test-page-rendering.cjs",
+    "validate:query": "node --test tools/test-query-atlas.cjs",
+    "query": "node tools/query-atlas.js",
     "audit": "node tools/audit-watcher.js",
     "audit:verbose": "node tools/audit-watcher.js --verbose",
     "audit:json": "node tools/audit-watcher.js --json",
-    "validate:all": "npm run validate:data && npm run validate:job-openings && npm run validate:branch-research && npm run validate:static-app && npm run validate:service-worker && npm run audit"
+    "validate:all": "npm run validate:data && npm run validate:job-openings && npm run validate:branch-research && npm run validate:static-app && npm run validate:service-worker && npm run validate:page-rendering && npm run validate:query && npm run audit"
   },
   "engines": {
     "node": ">=18"

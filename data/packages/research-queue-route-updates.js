@@ -223,7 +223,7 @@
     var note = document.createElement('div');
     note.className = 'notice route-research-update-note';
     note.style.margin = '0 0 16px';
-    note.textContent = 'Route research updates applied: 12 events now have public producer/operator route leads — Summerfest, Breakaway, Country Thunder, BottleRock, Electric Forest, Lollapalooza, Coachella, Stagecoach, EDC Las Vegas, Ultra Miami, Bonnaroo, and CMA Fest. Vendor and labor-provider assignments remain verification-open for all records.';
+    note.textContent = 'Maintainer note: '+routeUpdates.length+' records carry added public producer or operator sources. No vendor or labor-provider assignment is confirmed for any of them.';
     app.insertBefore(note, app.firstChild);
     app.dataset.routeResearchNotice = 'applied';
   }

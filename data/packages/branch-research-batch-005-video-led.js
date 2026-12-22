@@ -6,7 +6,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_005_VIDEO_LED = {
   purpose: 'Opportunity-specific video and LED research for folk, jazz, beach, and destination festival targets. These records identify likely public route leads for screens, projection, camera/IMAG, artist video packages, media playback, and video labor. No vendor is marked confirmed unless confirmedVendors is populated.',
   targets: [
     {
-      opportunityId: 'newport-folk-festival-2026',
+      opportunityId: 'newport-folk-2026',
       opportunityName: 'Newport Folk Festival',
       status: 'route_lead',
       confidence: 'venue_and_dates_public_vendor_unconfirmed',
@@ -22,7 +22,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_005_VIDEO_LED = {
       nextAction: 'Verify 2026 official production details, search Newport Folk video/streaming credits, check Fort Adams site rules, and identify Rhode Island/New England video labor routes.'
     },
     {
-      opportunityId: 'newport-jazz-festival-2026',
+      opportunityId: 'newport-jazz-2026',
       opportunityName: 'Newport Jazz Festival',
       status: 'route_lead',
       confidence: 'venue_and_dates_public_vendor_unconfirmed',

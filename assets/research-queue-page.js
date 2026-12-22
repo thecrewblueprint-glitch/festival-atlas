@@ -145,8 +145,8 @@
     var routeUpdated = opportunities.filter(function(o){return !!o.routeResearchStatus;}).length;
     var sourceUpdated = opportunities.filter(function(o){return !!o.active2026CheckedDate;}).length;
 
-    var html = '<section class="research-queue-enhancement">'+
-      '<h3 style="margin-top:26px">Action-first research queue</h3>'+ 
+    var html = '<details class="research-queue-enhancement kb-panel kb-help">'+
+      '<summary>Maintainer research queue ('+totalOpen+' records with open work)</summary>'+ 
       '<p class="lead">Operational queue grouped by next verification step. This keeps route leads public-safe and does not publish private contacts, pay, lodging details, or referrals.</p>'+ 
       '<div class="stats" style="margin:0 0 18px">'+
         '<div class="stat"><b>'+totalOpen+'</b><span>records with open queue work</span></div>'+ 
@@ -165,7 +165,7 @@
         bucketCard('Ready for outreach planning review',ready,'These have source/date and route signals; still verify details before contact or scheduling decisions.')+
         bucketCard('Low-confidence / hold',hold,'Keep these conservative until the conflicting, weak, or background-only source issue is resolved.')+
       '</div>'+ 
-      '</section>';
+      '</details>';
 
     var breakdown = Array.prototype.slice.call(app.querySelectorAll('h3')).find(function(node){return /Dataset breakdown/i.test(node.textContent || '');});
     if(breakdown){

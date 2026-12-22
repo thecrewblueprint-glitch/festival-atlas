@@ -6,7 +6,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_001_AUDIO = {
   purpose: 'Opportunity-specific audio research for the first high-value work-year targets. These records identify confirmed public facts, likely audio route leads, and next actions. They do not claim an audio vendor is confirmed unless confirmedVendors is populated.',
   targets: [
     {
-      opportunityId: 'bottlerock-2026',
+      opportunityId: 'bottlerock-napa-2026',
       opportunityName: 'BottleRock Napa Valley',
       status: 'route_lead',
       confidence: 'multi_stage_fairgrounds_audio_vendor_unconfirmed',

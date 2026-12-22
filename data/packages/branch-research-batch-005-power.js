@@ -6,7 +6,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_005_POWER = {
   purpose: 'Opportunity-specific power research for folk, jazz, beach, and destination festival targets. These records identify likely public route leads for temporary power, generators, electrical distribution, fuel logistics, HVAC support, and qualified power labor. No vendor is marked confirmed unless confirmedVendors is populated.',
   targets: [
     {
-      opportunityId: 'newport-folk-festival-2026',
+      opportunityId: 'newport-folk-2026',
       opportunityName: 'Newport Folk Festival',
       status: 'route_lead',
       confidence: 'venue_and_dates_public_power_vendor_unconfirmed',
@@ -22,7 +22,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_005_POWER = {
       nextAction: 'Verify official production details, search Newport Folk vendor credits, review Fort Adams event utility rules, and identify Rhode Island/New England temporary power providers.'
     },
     {
-      opportunityId: 'newport-jazz-festival-2026',
+      opportunityId: 'newport-jazz-2026',
       opportunityName: 'Newport Jazz Festival',
       status: 'route_lead',
       confidence: 'venue_and_dates_public_power_vendor_unconfirmed',

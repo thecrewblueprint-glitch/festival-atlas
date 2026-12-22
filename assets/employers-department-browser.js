@@ -17,13 +17,9 @@
     'experienced':'Experienced',
     'unknown':'Experience not stated'
   };
-  var STATE_NAMES={
-    'AL':'Alabama','AZ':'Arizona','CA':'California','CO':'Colorado',
-    'FL':'Florida','GA':'Georgia','IL':'Illinois','MN':'Minnesota',
-    'NC':'North Carolina','NJ':'New Jersey','NV':'Nevada','NY':'New York',
-    'OH':'Ohio','OR':'Oregon','SC':'South Carolina','TN':'Tennessee',
-    'TX':'Texas','VA':'Virginia','WA':'Washington','WI':'Wisconsin'
-  };
+  // Shared with every page by atlas-core-v2.js, which loads first.
+  var L=window.AtlasLinks;
+  function stateName(code){return L.stateName(code)}
 
   function $(selector){return document.querySelector(selector)}
   function esc(value){return String(value==null?'':value).replace(/[&<>'"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]})}
@@ -57,7 +53,7 @@
   }
   function openingRows(employer){
     var rows=openingsForEmployer(employer.id);
-    if(!rows.length)return '<div class="application-empty">No source-backed current openings are loaded for this employer. This does not mean the employer has no jobs; use the official careers route and verify the current posting.</div>';
+    if(!rows.length)return '<div class="application-empty">Atlas has no current posting on record for this company. That does not mean it has no jobs: check its careers page above.</div>';
     return '<div class="application-list">'+rows.map(function(opening){
       var source=(opening.source||{}).url||'';
       var checked=(opening.source||{}).checkedDate||'';
@@ -125,7 +121,7 @@
     if(employer.national)return true;
     return (employer.states||[]).indexOf(stateCode)>-1;
   }
-  function empHay(e){return String([e.name,e.type,e.region,(e.states||[]).map(function(s){return s+' '+(STATE_NAMES[s]||s)}).join(' '),employerDepartments(e).map(branchName).join(' '),e.bestUse].join(' ')).toLowerCase()}
+  function empHay(e){return String([e.name,e.type,e.region,(e.states||[]).map(function(s){return s+' '+stateName(s)}).join(' '),employerDepartments(e).map(branchName).join(' '),e.bestUse].join(' ')).toLowerCase()}
   function matchesExperience(employer,band,department){
     if(!band)return true;
     var depts=employerDepartments(employer);
@@ -147,17 +143,15 @@
       &&(!f.type||employer.type===f.type)
       &&matchesApplication(employer,f.application);
   }
-  function stateLabel(employer){return employer.national?'National / multi-market':((employer.states||[]).map(function(s){return STATE_NAMES[s]||s}).join(', '))}
-  function departmentLabel(employer){return employerDepartments(employer).map(branchName).join(', ')}
-  function cleanSentence(value){var str=String(value||'').trim();return str?str.charAt(0).toUpperCase()+str.slice(1).replace(/\.$/,'')+'.':''}
+  function stateLabel(employer){return employer.national?'National / multi-market':((employer.states||[]).map(function(s){return stateName(s)}).join(', '))}
+  function typeLabel(employer){return String(employer.type||'Employer').replace(/^U\.S\.\s*/,'').replace(/^./,function(c){return c.toUpperCase()})}
   function companyOverview(employer){
-    var type=String(employer.type||'Live-event production employer').replace(/^U\.S\.\s*/,'');
+    var type=typeLabel(employer);
     var coverage=stateLabel(employer)||employer.region||'publicly listed markets';
     return type+' serving '+coverage+'.';
   }
   function employmentAngle(employer){
-    if(employer.bestUse)return cleanSentence(employer.bestUse);
-    return 'Check the official website, careers page, and public contact page.';
+    return L.publicUse(employer)||'Check the official website, careers page, and public contact page.';
   }
   function linkButton(label,url){return url?'<a class="btn" href="'+esc(url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+esc(label)+' ↗</a>':''}
   function publicLinks(employer){
@@ -194,16 +188,17 @@
     var tag=stateLabel(employer);
     var record=applicationRecord(employer.id);
     var currentOpeningCount=openingsForEmployer(employer.id).length;
-    return '<article class="card click" role="button" tabindex="0" data-keyclick onclick="openEmployer(\''+esc(employer.id)+'\')">'+
-      '<h3>'+esc(employer.name)+'</h3>'+
-      '<div class="sub">'+esc(employer.type||'Employer')+(tag?' • '+esc(tag):'')+'</div>'+
-      '<p><b>Department fit:</b> '+esc(contextDepartmentId?branchName(contextDepartmentId):(depts||OTHER_LABEL))+'</p>'+
-      experienceChips(employer,contextDepartmentId)+
+    var use=L.publicUse(employer);
+    return '<article class="card click" onclick="openEmployer(\''+esc(employer.id)+'\')">'+
+      '<h3><a class="cardlink" href="employers.html?company='+esc(employer.id)+'">'+esc(employer.name)+'</a></h3>'+
+      '<div class="sub">'+esc(typeLabel(employer))+(tag?' • '+esc(tag):'')+'</div>'+
+      '<p><b>Departments:</b> '+esc(contextDepartmentId?branchName(contextDepartmentId):(depts||OTHER_LABEL))+'</p>'+
+      (contextDepartmentId?experienceChips(employer,contextDepartmentId):'')+
       (currentOpeningCount?'<p><span class="status-chip">'+currentOpeningCount+' source-backed current opening'+(currentOpeningCount===1?'':'s')+'</span></p>':'')+
-      '<p>'+esc(employer.bestUse||'Public company for live-event production research.')+'</p>'+
+      (use?'<p>'+esc(use)+'</p>':'')+
       '<div class="employer-actions">'+
-        (url?'<a class="btn primary" href="'+esc(url)+'" onclick="event.stopPropagation()" target="_blank" rel="noopener">'+esc(linkLabel(employer))+' ↗</a>':'')+
-        '<button class="btn '+(record?'shortlisted':'')+'" type="button" onclick="toggleEmployerApplication(\''+esc(employer.id)+'\',event)">'+(record?'✓ In application list':'+ Add to application list')+'</button>'+
+        (url?'<a class="btn primary" href="'+esc(url)+'" onclick="event.stopPropagation()" target="_blank" rel="noopener" aria-label="'+esc(linkLabel(employer)+' at '+employer.name)+' (opens a new tab)">'+esc(linkLabel(employer))+' ↗</a>':'')+
+        '<button class="btn '+(record?'shortlisted':'')+'" type="button" aria-pressed="'+!!record+'" aria-label="'+esc(employer.name)+' in my application list" onclick="toggleEmployerApplication(\''+esc(employer.id)+'\',event)">'+(record?'✓ On my list':'+ My list')+'</button>'+
         applicationStatusChip(employer)+
       '</div>'+
       '</article>';
@@ -216,6 +211,8 @@
   function statusOptions(selected){
     return Object.keys(STATUS_LABELS).map(function(key){return '<option value="'+key+'"'+(key===selected?' selected':'')+'>'+esc(STATUS_LABELS[key])+'</option>'}).join('');
   }
+  var workspaceOpen=null;
+  window.employerListToggled=function(open){workspaceOpen=open};
   function applicationWorkspace(){
     var records=getApplications();
     var ids=Object.keys(records);
@@ -230,10 +227,21 @@
         '<button class="btn application-remove" type="button" onclick="removeEmployerApplication(\''+esc(id)+'\')">Remove</button>'+
       '</div>';
     }).filter(Boolean).join('');
-    return '<section class="application-workspace" aria-label="Application workspace">'+
-      '<div class="application-workspace-head"><div><h3>Application workspace</h3><p>Keep a private browser-local shortlist, choose the department you are targeting, and move each employer through research, application, and follow-up. This information stays in this browser and is not published to Production Atlas.</p></div><div class="application-count">'+ids.length+'</div></div>'+
-      '<div class="application-list">'+(rows||'<div class="application-empty">No employers saved yet. Add a company from the results below when it looks worth pursuing.</div>')+'</div>'+
-    '</section>';
+    return '<details class="application-workspace"'+(workspaceOpen===null?(ids.length?' open':''):(workspaceOpen?' open':''))+' ontoggle="employerListToggled(this.open)">'+
+      '<summary class="application-workspace-head"><h3>My application list</h3><span class="application-count">'+ids.length+'</span></summary>'+
+      '<p class="sub application-note">Track who you plan to apply to. This list stays in this browser and is never sent anywhere.</p>'+
+      '<div class="application-list">'+(rows||'<div class="application-empty">No employers saved yet. Use “+ My list” on any company below.</div>')+'</div>'+
+    '</details>';
+  }
+
+  // Links back to events, the map, and union locals. Producer matches come from the event record; the rest is geography only.
+  function profileConnections(employer){
+    var made=L.producedBy(employer);
+    var states=(employer.national?[]:(employer.states||[])).map(function(code){return {code:code,n:L.eventsInState(code).length}}).filter(function(x){return x.n});
+    return (made.length?'<h3>Upcoming events listing this company as producer / promoter</h3><div class="rowlist">'+made.map(L.eventLink).join('')+'</div>':'')+
+      '<h3>Upcoming events by area</h3>'+
+      (employer.national?'<p>National coverage. <a href="opportunities.html">Browse all upcoming events →</a></p>':states.length?'<p class="linkrow">'+states.map(function(x){return '<a class="btn" href="opportunities.html?state='+x.code+'">'+esc(stateName(x.code))+' ('+x.n+')</a>'}).join('')+'</p>':'<p class="sub">No upcoming events on record in the states this company lists.</p>')+
+      '<p class="sub">Area matches only show what is nearby. They do not mean this company works these events.</p>';
   }
 
   window.openEmployer=function(id){
@@ -243,22 +251,21 @@
     var socialHtml=socialLinks(employer);
     var record=applicationRecord(employer.id);
     var html='<h2 style="margin:0 0 6px">'+esc(employer.name)+'</h2>'+
-      '<p class="sub">'+esc(employer.type||'Live-event employer')+(employer.region?' • '+esc(employer.region):'')+'</p>'+
+      '<p class="sub">'+esc(typeLabel(employer))+' • '+esc(stateLabel(employer)||employer.region||'Coverage not listed')+'</p>'+
+      '<h3>How to apply</h3>'+
+      (publicLinkHtml?'<p class="home-links">'+publicLinkHtml+'</p>':'<p class="sub">No public website, careers, or contact link is on record yet.</p>')+
       '<div class="modalgrid">'+
         '<div class="detail"><b>Company snapshot</b><br>'+esc(companyOverview(employer))+'</div>'+
-        '<div class="detail"><b>Employment angle</b><br>'+esc(employmentAngle(employer))+'</div>'+
-        '<div class="detail"><b>Department fit</b><br>'+esc(departmentLabel(employer)||OTHER_LABEL)+'</div>'+
-        '<div class="detail"><b>Market coverage</b><br>'+esc(stateLabel(employer)||'Unknown publicly. Human verification needed.')+'</div>'+
+        '<div class="detail"><b>Roles</b><br>'+esc(employmentAngle(employer))+'</div>'+
       '</div>'+
-      '<h3>Role-path guidance</h3>'+experienceChips(employer,'')+
+      '<h3>Departments and usual experience level</h3>'+experienceChips(employer,'')+
       '<p class="kb-caution">Experience labels describe the normal access pattern of the department, not the requirements of a current vacancy. Verify the actual posting before applying.</p>'+
-      '<h3>Source-backed current openings</h3>'+openingRows(employer)+
-      '<h3>Public links</h3>'+
-      (publicLinkHtml?'<p class="home-links">'+publicLinkHtml+'</p>':'<p class="sub">No public website/career/contact link is recorded yet.</p>')+
-      '<div class="application-actions"><button class="btn '+(record?'shortlisted':'')+'" type="button" onclick="toggleEmployerApplication(\''+esc(employer.id)+'\',event);closeModal()">'+(record?'Remove from application list':'Add to application list')+'</button></div>'+
+      '<h3>Current openings</h3>'+openingRows(employer)+
+      profileConnections(employer)+
+      '<div class="application-actions"><button class="btn '+(record?'shortlisted':'')+'" type="button" onclick="toggleEmployerApplication(\''+esc(employer.id)+'\',event);closeModal()">'+(record?'Remove from my application list':'Add to my application list')+'</button></div>'+
       (socialHtml?'<h3>Social / public channels</h3><p class="home-links">'+socialHtml+'</p>':'')+
-      '<p class="sub">Public research lead. Verify current openings directly.</p>';
-    if(typeof window.openModal==='function')window.openModal(html);
+      '<p class="sub">Verify current openings directly with the company.</p>';
+    if(typeof window.openModal==='function')window.openModal(html,'company',employer.id);
   };
 
   function populateFilters(){
@@ -278,8 +285,11 @@
       employers().forEach(function(employer){
         if(!employer.national&&Array.isArray(employer.states))employer.states.forEach(function(s){stateSet[s]=true;});
       });
-      var stateCodes=Object.keys(stateSet).sort(function(a,b){return (STATE_NAMES[a]||a).localeCompare(STATE_NAMES[b]||b)});
-      stateSelect.innerHTML='<option value="">All states</option>'+stateCodes.map(function(code){return '<option value="'+esc(code)+'">'+esc(STATE_NAMES[code]||code)+'</option>'}).join('');
+      // National employers cover every state, so states with upcoming events, or one asked for by a link, stay selectable.
+      (window.scopedOpportunities||[]).forEach(function(o){if(L.isUpcoming(o)&&stateName(o.state)!==o.state)stateSet[o.state]=true});
+      if(currentState)stateSet[currentState]=true;
+      var stateCodes=Object.keys(stateSet).sort(function(a,b){return stateName(a).localeCompare(stateName(b))});
+      stateSelect.innerHTML='<option value="">All states</option>'+stateCodes.map(function(code){return '<option value="'+esc(code)+'">'+esc(stateName(code))+'</option>'}).join('');
       if(stateSet[currentState])stateSelect.value=currentState;
     }
     var typeSelect=$('#employerTypeFilter');
@@ -301,27 +311,22 @@
     var app=$('#app');
     if(!app)return;
     populateFilters();
+    window.syncFilterUrl();
     var f=filters();
     var sig=JSON.stringify(f);
     if(sig!==empSig){empSig=sig;empPage=0}
     var all=employers();
     var filtered=all.filter(matches).sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
-    var activeStateLabel=f.state?(STATE_NAMES[f.state]||f.state):null;
-    var decisionIntro='<section class="kb-intro"><div class="kb-panel"><h2>Find the right hiring route</h2><p>Use department, experience path, geography, and employer type together. The goal is to narrow a large employer directory into a practical application list for the kind of work you actually want.</p><div class="kb-decision-grid"><div class="kb-decision"><b>1. Pick the work</b><span>Filter to staging, lighting, audio, video, rigging, scenic, site operations, production office, or another department.</span></div><div class="kb-decision"><b>2. Match the access path</b><span>Separate entry-accessible departments from mixed paths and qualification-heavy work.</span></div><div class="kb-decision"><b>3. Build an application list</b><span>Save employers worth pursuing and track them from research through follow-up.</span></div></div></div><aside class="kb-panel"><h3>Experience labels are guidance</h3><p>Atlas classifies the normal access pattern of departments. It does not claim a current company opening is entry level or experienced unless the actual opening says so.</p><p class="kb-caution">Always verify the current job posting, required certifications, and employer requirements before applying.</p></aside></section>';
-    var intro=decisionIntro+
-      '<h2>Employers</h2>'+
-      '<p class="lead">These are public companies and vendor contacts in the live-event production industry, organized by the production departments they hire in. They may or may not be tied to a specific festival — department fit is an industry research aid, not confirmation that a company is working any particular event.</p>'+
-      (activeStateLabel?'<div class="notice">Showing employers that hire in <b>'+esc(activeStateLabel)+'</b> — includes national employers that operate in all states.</div>':'')+
-      '<div class="notice">Know a public company or employer that belongs here? You can submit it on the <a href="contribute.html">Contribute page</a>.</div>'+
-      applicationWorkspace();
-    var summary='<div class="result-summary"><span><strong>'+filtered.length+'</strong> employers match the current decision filters.</span><span>Department experience guidance is directional; vacancy requirements must be verified.</span></div>';
-    if(!filtered.length){app.innerHTML=intro+summary+'<p>No employers match the current filters.</p>';return}
+    var activeStateLabel=f.state?stateName(f.state):null;
+    var guidance='<details class="kb-panel kb-help"><summary>What the experience labels mean</summary><p>Labels describe how a department usually takes people on, not what a current posting requires. Always check the posting for certifications and experience before applying.</p></details>';
+    var after=guidance+'<div class="notice">Know a company that belongs here? Submit it on the <a href="contribute.html">Contribute page</a>.</div>';
+    var summary='<div class="result-summary" role="status"><span><strong>'+filtered.length+'</strong> employer'+(filtered.length===1?'':'s')+(activeStateLabel?' covering <b>'+esc(activeStateLabel)+'</b>, national companies included':'')+(f.department?' · '+esc(branchName(f.department)):'')+'</span>'+(f.state?'<span><a href="opportunities.html?state='+esc(f.state)+'">Events in '+esc(activeStateLabel)+'</a> · <a href="iatse.html?state='+esc(f.state)+'">IATSE locals</a></span>':'')+'</div>';
+    if(!filtered.length){app.innerHTML=summary+'<div class="empty-state"><p><b>No employers match these filters.</b></p><p>Try removing the department or experience level.</p><p><button class="btn primary" type="button" onclick="resetAtlasFilters()">Clear filters</button></p></div>'+applicationWorkspace()+after;return}
     var pages=Math.max(1,Math.ceil(filtered.length/EMP_PER_PAGE));
     if(empPage>=pages)empPage=pages-1;if(empPage<0)empPage=0;
     var pageData=filtered.slice(empPage*EMP_PER_PAGE,empPage*EMP_PER_PAGE+EMP_PER_PAGE);
     var pg=empPager(empPage,pages,filtered.length,EMP_PER_PAGE);
-    var heading=f.department?'<h3>'+esc(branchName(f.department))+'</h3>':'';
-    app.innerHTML=intro+summary+heading+pg+'<div class="grid">'+pageData.map(function(employer){return employerCard(employer,f.department||'')}).join('')+'</div>'+pg;
+    app.innerHTML=summary+applicationWorkspace()+'<div class="grid">'+pageData.map(function(employer){return employerCard(employer,f.department||'')}).join('')+'</div>'+pg+after;
   }
   window.empPageSet=function(n){empPage=Number(n)||0;render();var app=$('#app');if(app&&app.scrollIntoView)try{app.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
   function install(){
@@ -333,9 +338,9 @@
     if(filtersEl&&!filtersEl.dataset.employerDepartmentBrowser){
       filtersEl.dataset.employerDepartmentBrowser='true';
       filtersEl.addEventListener('input',function(){setTimeout(render,0)},true);
-      filtersEl.addEventListener('change',function(){setTimeout(render,0)},true);
-      var reset=$('#reset');
-      if(reset)reset.onclick=function(){Array.prototype.slice.call(filtersEl.querySelectorAll('input,select')).forEach(function(input){input.value=''});render()};
+      // Text inputs fire change on blur; re-rendering then would drop the click that caused it.
+      filtersEl.addEventListener('change',function(e){if(e.target.tagName==='SELECT')setTimeout(render,0)},true);
+      if(window.openRecordFromUrl)window.openRecordFromUrl();
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);else install();

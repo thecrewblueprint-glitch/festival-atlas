@@ -6,7 +6,7 @@ window.OPPORTUNITY_BRANCH_RESEARCH_BATCH_001_RIGGING = {
   purpose: 'Opportunity-specific rigging research for the first high-value work-year targets. These records identify confirmed public facts, likely rigging route leads, and next actions. They do not claim a rigging vendor is confirmed unless a public source directly ties that vendor to the event.',
   targets: [
     {
-      opportunityId: 'bottlerock-2026',
+      opportunityId: 'bottlerock-napa-2026',
       opportunityName: 'BottleRock Napa Valley',
       status: 'route_lead',
       confidence: 'large_fairgrounds_event_confirmed_rigging_vendor_unconfirmed',

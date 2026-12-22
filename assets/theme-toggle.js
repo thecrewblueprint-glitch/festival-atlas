@@ -4,11 +4,11 @@
   var LIGHT='light';
 
   function getStoredTheme(){
-    return localStorage.getItem(STORAGE_KEY);
+    try{return localStorage.getItem(STORAGE_KEY)}catch(e){return null}
   }
 
   function saveTheme(theme){
-    localStorage.setItem(STORAGE_KEY,theme);
+    try{localStorage.setItem(STORAGE_KEY,theme)}catch(e){}
   }
 
   function applyTheme(theme){
@@ -38,7 +38,8 @@
     var btn=document.createElement('button');
     btn.id='theme-toggle';
     btn.className='theme-toggle';
-    btn.setAttribute('aria-label','Toggle light and dark mode');
+    btn.type='button';
+    btn.setAttribute('aria-label','Light mode');
     btn.setAttribute('title','Toggle theme ('+getCurrentTheme()+')'
     );
     updateToggleButton(getCurrentTheme(),btn);
@@ -49,36 +50,22 @@
   function updateToggleButton(theme,btn){
     if(!btn)btn=document.getElementById('theme-toggle');
     if(!btn)return;
-    btn.textContent=theme===DARK?'☀️ Light':'🌙 Dark';
+    btn.textContent=theme===DARK?'☀️':'🌙';
     btn.setAttribute('title','Toggle theme (currently '+theme+')');
     btn.setAttribute('aria-pressed',theme===LIGHT);
   }
 
   function installToggle(){
-    var header=document.querySelector('header.hero');
+    var header=document.querySelector('.site-head-inner');
     if(!header)return;
     if(document.getElementById('theme-toggle'))return;
     var btn=createToggleButton();
-    header.appendChild(btn);
-  }
-
-  function installStyles(){
-    if(document.getElementById('theme-toggle-style'))return;
-    var style=document.createElement('style');
-    style.id='theme-toggle-style';
-    style.textContent=''+
-      'header.hero .theme-toggle{position:absolute;top:14px;right:14px;z-index:10}'+
-      '.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:1.1rem;font-weight:900;padding:0;margin:0;transition:all .2s ease;text-decoration:none}'+
-      '.theme-toggle:hover{border-color:rgba(245,180,0,.58);background:rgba(245,180,0,.08)}'+
-      '.theme-toggle:focus-visible{outline:3px solid rgba(242,183,5,.45);outline-offset:2px}'+
-      '@media(max-width:760px){.theme-toggle{width:38px;height:38px;font-size:1rem}}';
-    document.head.appendChild(style);
+    header.insertBefore(btn,header.querySelector('nav'));
   }
 
   function init(){
     var theme=getCurrentTheme();
     applyTheme(theme);
-    installStyles();
     if(document.readyState==='loading'){
       document.addEventListener('DOMContentLoaded',installToggle);
     }else{

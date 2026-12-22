@@ -18,31 +18,16 @@
     var style = document.createElement('style');
     style.id = 'map-state-boundary-style';
     style.textContent =
-      '.map-legend{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;color:#c6d0dc;font-size:.86rem}' +
-      '.map-legend span{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);border-radius:999px;padding:7px 10px}' +
-      '.map-legend i{display:inline-block;flex-shrink:0}' +
-      '.map-legend .dot{width:13px;height:13px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 3px rgba(242,183,5,.18)}' +
-      '.map-legend .line{width:32px;height:0;border-top:1px solid rgba(224,234,245,.34)}' +
       '.us-map-outline{inset:0!important;width:100%!important;height:100%!important}' +
       '.us-land{fill:rgba(127,183,255,.10)!important}' +
-      '.us-border{stroke:rgba(224,234,245,.62)!important;stroke-width:2.2!important}' +
-      '.state-lines{stroke:rgba(224,234,245,.30)!important;stroke-width:1.05!important;stroke-linecap:round!important;stroke-linejoin:round!important}' +
+      '.us-border{stroke:var(--muted)!important;stroke-width:2.2!important}' +
+      '.state-lines{stroke:var(--line2)!important;stroke-width:1.05!important;stroke-linecap:round!important;stroke-linejoin:round!important}' +
       '.lake-lines{stroke:rgba(127,183,255,.18)!important;stroke-width:1.35!important}';
     document.head.appendChild(style);
   }
 
-  function installLegend() {
-    var shell = document.querySelector('.static-map-shell');
-    if (!shell || document.querySelector('.map-legend')) return;
-    var legend = document.createElement('div');
-    legend.className = 'map-legend';
-    legend.innerHTML = '<span><i class=dot></i>Gold marker = mapped festival opportunity</span><span><i class=line></i>Thin lines = state boundaries</span><span>Click a marker or card to open details</span>';
-    shell.parentNode.insertBefore(legend, shell);
-  }
-
   function replaceMapSvg() {
     installStyle();
-    installLegend();
 
     var svg = document.querySelector('.us-map-outline');
     if (!svg || svg.dataset.stateBoundaryMap === 'true') return;

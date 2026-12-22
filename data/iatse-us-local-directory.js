@@ -223,8 +223,11 @@ R&T|District 10|New York, New York|Radio and Television
 18032|District 10|New York, New York|Association of Theatrical Press Agents and Managers`;
 const states=['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming','Puerto Rico','U.S. Virgin Islands'];
 function stateFromJurisdiction(j){
-  const matches=states.filter(s=>j.includes(s));
-  if(j.includes('Washington, DC'))matches.push('District of Columbia');
+  // Longer place names first, so "Washington, DC", "West Virginia" and "Kansas City, Missouri" don't also count as Washington, Virginia or Kansas.
+  const matches=j.includes('Washington, DC')?['District of Columbia']:[];
+  let rest=j.replace('Washington, DC','').replace('Kansas City','');
+  if(rest.includes('West Virginia')){matches.push('West Virginia');rest=rest.replace('West Virginia','')}
+  matches.push(...states.filter(s=>rest.includes(s)));
   return [...new Set(matches)];
 }
 window.IATSE_US_LOCAL_DIRECTORY={
